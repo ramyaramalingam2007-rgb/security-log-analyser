@@ -1,0 +1,13 @@
+{
+  "name": "sentinel-ai-soc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local dev preview runner for SentinelAI SOC (primary backend is Flask + MySQL via `python run.py`).",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
