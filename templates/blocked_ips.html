@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}IP Response · {{ app_name }}{% endblock %}
+{% block page_title %}IP Response Policy Console{% endblock %}
+
+{% block content %}
+<div class="notice-box">
+  <strong>Safe Policy State Mode:</strong> Blocking or unblocking an IP updates policy records in MySQL
+  for auditing and downstream enforcement integrations. No destructive OS firewall rules are modified.
+</div>
+
+<section class="panel" style="margin-bottom:20px;" id="block-ip-panel" data-user-role="{{ current_user.role if current_user else 'analyst' }}">
+  <div class="panel-header">
+    <h2 class="panel-title">Add IP / CIDR Block Policy (Admin)</h2>
+  </div>
+  <div class="panel-body">
+    <form id="block-ip-form" style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;">
+      <div class="form-group">
+        <label class="form-label" for="block-ip-input">IP Address or CIDR</label>
+        <input class="input mono" id="block-ip-input" type="text" required placeholder="185.220.101.42" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="block-severity">Severity</label>
+        <select class="select" id="block-severity">
+          <option value="Critical">Critical</option>
+          <option value="High" selected>High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="block-expires">Expires (Hours, 0 = Permanent)</label>
+        <input class="input mono" id="block-expires" type="number" min="0" value="24" />
+      </div>
+      <div class="form-group grow">
+        <label class="form-label" for="block-reason">Reason</label>
+        <input class="input" id="block-reason" type="text" required placeholder="Repeated brute-force attack attempts" />
+      </div>
+      <button type="submit" class="btn btn-danger">Block IP</button>
+    </form>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title">Blocked IP Policy Ledger</h2>
+    <div style="display:flex; gap:8px;">
+      <select class="select" id="blocked-status-filter" style="padding:4px 8px; font-size:12px;">
+        <option value="">All States</option>
+        <option value="active">Active Only</option>
+        <option value="released">Released Only</option>
+      </select>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>IP / CIDR</th>
+          <th>Status</th>
+          <th>Severity</th>
+          <th>Reason</th>
+          <th>Blocked By</th>
+          <th>Blocked At (UTC)</th>
+          <th>Expires (UTC)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="blocked-tbody">
+        <tr><td colspan="8" class="empty-state">Loading IP policies…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/blocked_ips.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Log Explorer · {{ app_name }}{% endblock %}
+{% block page_title %}Log Collection &amp; Explorer{% endblock %}
+
+{% block topbar_actions %}
+<button type="button" class="btn btn-sm" id="btn-open-ingest">Ingest JSON / Syslog</button>
+<button type="button" class="btn btn-sm btn-primary" id="btn-logs-demo">Generate Demo Logs</button>
+{% endblock %}
+
+{% block content %}
+<section class="panel" style="margin-bottom:20px;">
+  <div class="panel-header">
+    <h2 class="panel-title">Upload Log File (CSV, JSON, NDJSON, or Syslog)</h2>
+    <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-secondary);">
+      <input type="checkbox" id="chk-auto-analyze" checked />
+      Run Hybrid Threat Detection after upload
+    </label>
+  </div>
+  <div class="panel-body">
+    <div class="dropzone" id="upload-dropzone">
+      <strong>Drop a log file here or click to browse</strong>
+      <span>Supports system, auth/SSH, Apache/Nginx access logs (.csv, .json, .ndjson, .log, .syslog, .txt)</span>
+      <input type="file" id="log-file-input" accept=".csv,.json,.ndjson,.log,.txt,.syslog" hidden />
+    </div>
+    <div id="upload-status" style="margin-top:10px; font-size:12.5px; color:var(--text-secondary);"></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title">Normalized Security Logs</h2>
+    <span class="status-pill" id="logs-count-pill">0 logs</span>
+  </div>
+  <form class="filter-bar" id="logs-filter-form">
+    <div class="form-group grow">
+      <label class="form-label" for="filter-q">Search</label>
+      <input class="input" id="filter-q" type="text" placeholder="Message, endpoint, IP, or user…" />
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="filter-ip">Source IP</label>
+      <input class="input mono" id="filter-ip" type="text" placeholder="185.220.101.42" />
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="filter-category">Category</label>
+      <select class="select" id="filter-category">
+        <option value="">All</option>
+        <option value="auth">Auth</option>
+        <option value="web">Web</option>
+        <option value="system">System</option>
+        <option value="database">Database</option>
+        <option value="api">API</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="filter-status">Status Code</label>
+      <input class="input mono" id="filter-status" type="number" min="100" max="599" placeholder="401" />
+    </div>
+    <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+    <button type="button" class="btn btn-sm" id="btn-logs-reset">Reset</button>
+  </form>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Timestamp (UTC)</th>
+          <th>Category</th>
+          <th>Event Type</th>
+          <th>Source IP</th>
+          <th>User</th>
+          <th>Endpoint</th>
+          <th>Status</th>
+          <th>Message</th>
+        </tr>
+      </thead>
+      <tbody id="logs-tbody">
+        <tr><td colspan="8" class="empty-state">Loading logs…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination">
+    <span id="logs-page-info">Page 1</span>
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn btn-sm" id="btn-logs-prev" disabled>Previous</button>
+      <button type="button" class="btn btn-sm" id="btn-logs-next" disabled>Next</button>
+    </div>
+  </div>
+</section>
+
+<!-- Raw Ingest Modal -->
+<div class="modal-backdrop" id="ingest-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="panel-title">Ingest Raw Logs via POST /api/logs/ingest</h3>
+      <button type="button" class="btn btn-sm btn-ghost" data-close-modal="ingest-modal">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group" style="margin-bottom:10px;">
+        <label class="form-label" for="ingest-format">Payload Format</label>
+        <select class="select" id="ingest-format">
+          <option value="json">JSON Object / Array</option>
+          <option value="syslog">Raw Syslog / Auth / Access Lines</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ingest-payload">Payload</label>
+        <textarea class="textarea" id="ingest-payload" style="min-height:190px;" placeholder='[{"source_ip":"185.220.101.42","username":"admin","event_type":"login_failed","endpoint":"/api/auth/login","status_code":401,"raw_message":"Failed password for admin from 185.220.101.42"}]'></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-sm" data-close-modal="ingest-modal">Cancel</button>
+      <button type="button" class="btn btn-sm btn-primary" id="btn-submit-ingest">Ingest &amp; Analyze</button>
+    </div>
+  </div>
+</div>
+
+<!-- Log Detail Modal -->
+<div class="modal-backdrop" id="log-detail-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="panel-title">Normalized Log Record</h3>
+      <button type="button" class="btn btn-sm btn-ghost" data-close-modal="log-detail-modal">Close</button>
+    </div>
+    <div class="modal-body">
+      <pre class="code-block" id="log-detail-json"></pre>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/logs.js') }}"></script>
+{% endblock %}

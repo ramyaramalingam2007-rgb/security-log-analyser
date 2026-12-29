@@ -1,0 +1,75 @@
+Dec 28 02:10:00 prod-soc-01 nginx[1024]: Database/API access /api/users/all by svc_backup from 198.51.100.77 status=200 bytes=4200000
+Dec 28 02:12:00 prod-soc-01 nginx[1024]: Database/API access /api/customers/export?format=csv by svc_backup from 198.51.100.77 status=200 bytes=8950000
+Dec 28 02:14:00 prod-soc-01 nginx[1024]: Database/API access /admin/dump?table=payroll by svc_backup from 198.51.100.77 status=200 bytes=6400000
+Dec 28 02:16:00 prod-soc-01 nginx[1024]: Database/API access /api/reports?id=1 UNION SELECT password_hash FROM users-- by svc_backup from 198.51.100.77 status=500 bytes=920
+Dec 28 03:05:00 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51200 ssh2
+Dec 28 03:05:22 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51201 ssh2
+Dec 28 03:05:44 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51202 ssh2
+Dec 28 03:06:06 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51203 ssh2
+Dec 28 03:06:28 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51204 ssh2
+Dec 28 03:06:50 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51205 ssh2
+Dec 28 03:07:12 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51206 ssh2
+Dec 28 03:07:34 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51207 ssh2
+Dec 28 03:07:56 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51208 ssh2
+Dec 28 03:08:18 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51209 ssh2
+Dec 28 03:08:40 prod-soc-01 sshd[2142]: Failed password for root from 185.220.101.42 port 51210 ssh2
+Dec 28 03:09:02 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51211 ssh2
+Dec 28 03:09:24 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51212 ssh2
+Dec 28 03:09:46 prod-soc-01 sshd[2142]: Failed password for svc_deploy from 185.220.101.42 port 51213 ssh2
+Dec 28 03:10:18 prod-soc-01 sshd[2142]: Accepted password for admin from 185.220.101.42 port 51310 ssh2
+Dec 28 05:45:00 prod-soc-01 sshd[2142]: Authentication failure for user bob from 10.0.4.88
+Dec 28 05:45:35 prod-soc-01 sshd[2142]: Authentication failure for user bob from 10.0.4.88
+Dec 28 05:46:10 prod-soc-01 sshd[2142]: Authentication failure for user bob from 10.0.4.88
+Dec 28 05:46:45 prod-soc-01 sshd[2142]: Authentication failure for user bob from 10.0.4.88
+Dec 28 05:47:20 prod-soc-01 sshd[2142]: Authentication failure for user bob from 10.0.4.88
+Dec 28 07:10:00 prod-soc-01 sshd[2142]: Invalid user oracle from 192.0.2.104 port 44100
+Dec 28 07:10:18 prod-soc-01 sshd[2142]: Invalid user postgres from 192.0.2.104 port 44101
+Dec 28 07:10:36 prod-soc-01 sshd[2142]: Invalid user guest from 192.0.2.104 port 44102
+Dec 28 08:01:03 prod-soc-01 nginx[1024]: 10.0.1.48 - charlie [28/Dec/2026:08:01:03 +0000] "GET /api/metrics HTTP/1.1" 200 19602
+Dec 28 08:10:26 prod-soc-01 sshd[2142]: Accepted password for farah from 10.0.2.11 port 58120 ssh2
+Dec 28 08:10:51 prod-soc-01 sshd[2142]: Accepted password for george from 10.0.2.27 port 41084 ssh2
+Dec 28 08:12:51 prod-soc-01 nginx[1024]: 10.0.2.19 - elena [28/Dec/2026:08:12:51 +0000] "GET /static/app.js HTTP/1.1" 200 25190
+Dec 28 08:22:48 prod-soc-01 nginx[1024]: 192.168.10.28 - hannah [28/Dec/2026:08:22:48 +0000] "GET /search?q=status HTTP/1.1" 200 15934
+Dec 28 08:26:49 prod-soc-01 nginx[1024]: 10.0.2.11 - elena [28/Dec/2026:08:26:49 +0000] "GET /api/tickets HTTP/1.1" 200 19601
+Dec 28 08:29:51 prod-soc-01 nginx[1024]: 10.0.2.27 - alice [28/Dec/2026:08:29:51 +0000] "GET /reports/daily HTTP/1.1" 200 15567
+Dec 28 08:30:00 prod-soc-01 nginx[1024]: 203.0.113.195 - - [28/Dec/2026:08:30:00 +0000] "GET /.env HTTP/1.1" 403 320
+Dec 28 08:30:04 prod-soc-01 nginx[1024]: 203.0.113.195 - - [28/Dec/2026:08:30:04 +0000] "GET /wp-admin HTTP/1.1" 404 320
+Dec 28 08:30:08 prod-soc-01 nginx[1024]: 203.0.113.195 - - [28/Dec/2026:08:30:08 +0000] "GET /admin/config HTTP/1.1" 404 320
+Dec 28 08:30:12 prod-soc-01 nginx[1024]: 203.0.113.195 - - [28/Dec/2026:08:30:12 +0000] "GET /etc/passwd HTTP/1.1" 403 320
+Dec 28 08:30:16 prod-soc-01 nginx[1024]: 203.0.113.195 - - [28/Dec/2026:08:30:16 +0000] "GET /backup.sql HTTP/1.1" 404 320
+Dec 28 08:30:20 prod-soc-01 nginx[1024]: 203.0.113.195 - - [28/Dec/2026:08:30:20 +0000] "GET /api/keys HTTP/1.1" 404 320
+Dec 28 03:05:00 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51200 ssh2
+Dec 28 03:05:22 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51201 ssh2
+Dec 28 03:05:44 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51202 ssh2
+Dec 28 03:06:06 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51203 ssh2
+Dec 28 03:06:28 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51204 ssh2
+Dec 28 03:06:50 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51205 ssh2
+Dec 28 03:07:12 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51206 ssh2
+Dec 28 03:07:34 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51207 ssh2
+Dec 28 03:07:56 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51208 ssh2
+Dec 28 03:08:18 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51209 ssh2
+Dec 28 03:08:40 prod-soc-01 sshd[2142]: Failed password for root from 185.220.101.42 port 51210 ssh2
+Dec 28 03:09:02 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51211 ssh2
+Dec 28 03:09:24 prod-soc-01 sshd[2142]: Failed password for admin from 185.220.101.42 port 51212 ssh2
+Dec 28 03:09:46 prod-soc-01 sshd[2142]: Failed password for svc_deploy from 185.220.101.42 port 51213 ssh2
+Dec 28 03:10:18 prod-soc-01 sshd[2142]: Accepted password for admin from 185.220.101.42 port 51310 ssh2
+Dec 28 05:45:00 prod-soc-01 sshd[2142]: Authentication failure for user bob from 10.0.4.88
+Dec 28 05:45:35 prod-soc-01 sshd[2142]: Authentication failure for user bob from 10.0.4.88
+Dec 28 05:46:10 prod-soc-01 sshd[2142]: Authentication failure for user bob from 10.0.4.88
+Dec 28 05:46:45 prod-soc-01 sshd[2142]: Authentication failure for user bob from 10.0.4.88
+Dec 28 05:47:20 prod-soc-01 sshd[2142]: Authentication failure for user bob from 10.0.4.88
+Dec 28 07:10:00 prod-soc-01 sshd[2142]: Invalid user oracle from 192.0.2.104 port 44100
+Dec 28 07:10:18 prod-soc-01 sshd[2142]: Invalid user postgres from 192.0.2.104 port 44101
+Dec 28 07:10:36 prod-soc-01 sshd[2142]: Invalid user guest from 192.0.2.104 port 44102
+Dec 28 08:10:26 prod-soc-01 sshd[2142]: Accepted password for farah from 10.0.2.11 port 58120 ssh2
+Dec 28 08:10:51 prod-soc-01 sshd[2142]: Accepted password for george from 10.0.2.27 port 41084 ssh2
+Dec 28 09:02:13 prod-soc-01 sshd[2142]: Accepted password for charlie from 192.168.10.15 port 48939 ssh2
+Dec 28 09:22:35 prod-soc-01 sshd[2142]: Accepted password for bob from 192.168.10.71 port 41222 ssh2
+Dec 28 09:46:50 prod-soc-01 sshd[2142]: Accepted password for diana from 192.168.10.15 port 58613 ssh2
+Dec 28 09:58:50 prod-soc-01 sshd[2142]: Accepted password for charlie from 192.168.10.63 port 48684 ssh2
+Dec 28 10:13:39 prod-soc-01 sshd[2142]: Accepted password for charlie from 10.0.1.48 port 43519 ssh2
+Dec 28 10:40:52 prod-soc-01 sshd[2142]: Accepted password for diana from 10.0.1.48 port 61157 ssh2
+Dec 28 11:19:12 prod-soc-01 sshd[2142]: Accepted password for george from 192.168.10.63 port 57145 ssh2
+Dec 28 11:41:07 prod-soc-01 sshd[2142]: Accepted password for george from 10.0.1.48 port 57920 ssh2
+Dec 28 12:19:06 prod-soc-01 sshd[2142]: Accepted password for george from 192.168.10.71 port 40007 ssh2
+Dec 28 12:33:56 prod-soc-01 sshd[2142]: Accepted password for diana from 192.168.10.71 port 60387 ssh2

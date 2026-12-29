@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Reports &amp; Hooks · {{ app_name }}{% endblock %}
+{% block page_title %}Reports Export &amp; Alert Notification Hooks{% endblock %}
+
+{% block content %}
+<div class="grid-2" id="reports-root" data-user-role="{{ current_user.role if current_user else 'analyst' }}">
+  <section class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Export Security Reports (CSV / JSON)</h2>
+    </div>
+    <div class="panel-body">
+      <div class="form-group" style="margin-bottom:12px;">
+        <label class="form-label" for="exp-type">Dataset</label>
+        <select class="select" id="exp-type">
+          <option value="threats">Detected Threats (Rule + ML)</option>
+          <option value="alerts">Alert Lifecycle Records</option>
+          <option value="logs">Normalized Security Logs</option>
+          <option value="blocked_ips">Blocked IP Policy Ledger</option>
+        </select>
+      </div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="form-group">
+          <label class="form-label" for="exp-severity">Severity Filter</label>
+          <select class="select" id="exp-severity">
+            <option value="">All Severities</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="exp-ip">Source IP Filter (Optional)</label>
+          <input class="input mono" id="exp-ip" type="text" placeholder="185.220.101.42" />
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <button type="button" class="btn btn-primary" id="btn-export-csv">Download CSV</button>
+        <button type="button" class="btn" id="btn-export-json">Download JSON</button>
+      </div>
+      <p style="margin:12px 0 0; font-size:12px; color:var(--text-muted);">
+        CSV exports automatically neutralize spreadsheet formula injection (CWE-1236).
+      </p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Webhook &amp; SMTP Alert Hooks (Admin)</h2>
+      <span class="status-pill" id="notif-mode-pill">Mode: mock</span>
+    </div>
+    <div class="panel-body">
+      <form id="notif-form">
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="form-group">
+            <label class="form-label" for="notif-mode">Dispatch Mode</label>
+            <select class="select" id="notif-mode">
+              <option value="mock">Mock (Safe Local Dev)</option>
+              <option value="live">Live (Webhook / SMTP)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="notif-min-sev">Minimum Severity</label>
+            <select class="select" id="notif-min-sev">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Critical">Critical</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; margin-bottom:4px;">
+            <input type="checkbox" id="notif-webhook-enabled" />
+            Enable Webhook POST (HMAC-SHA256 signed when secret is configured)
+          </label>
+          <input class="input mono" id="notif-webhook-url" type="url" placeholder="https://hooks.example.local/sentinel" />
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; margin-bottom:4px;">
+            <input type="checkbox" id="notif-email-enabled" />
+            Enable SMTP Email Hook
+          </label>
+          <input class="input" id="notif-email-to" type="email" placeholder="soc-team@example.local" />
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary" id="btn-save-notif">Save Settings</button>
+          <button type="button" class="btn" id="btn-test-notif">Send Test Alert</button>
+        </div>
+      </form>
+      <pre class="code-block" id="notif-test-output" style="display:none; margin-top:12px;"></pre>
+    </div>
+  </section>
+</div>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title">ML Engine Status &amp; Model Retraining</h2>
+    <button type="button" class="btn btn-sm" id="btn-retrain-ml">Retrain Isolation Forest</button>
+  </div>
+  <div class="panel-body">
+    <pre class="code-block" id="ml-details-json">Loading ML model telemetry…</pre>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+{% endblock %}

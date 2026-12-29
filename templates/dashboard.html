@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Overview · {{ app_name }}{% endblock %}
+{% block page_title %}SOC Command Overview{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+{% endblock %}
+
+{% block topbar_actions %}
+<button type="button" class="btn btn-sm" id="btn-run-analysis">Run Detection</button>
+<button type="button" class="btn btn-sm btn-primary" id="btn-generate-demo">Generate Demo Logs</button>
+{% endblock %}
+
+{% block content %}
+<section class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Logs</div>
+    <div class="kpi-value" id="kpi-total-logs">0</div>
+    <div class="kpi-sub">Normalized events in MySQL</div>
+  </div>
+  <div class="kpi-card warning">
+    <div class="kpi-label">Threats Detected</div>
+    <div class="kpi-value" id="kpi-threats">0</div>
+    <div class="kpi-sub" id="kpi-threats-sub">Rule + ML hybrid findings</div>
+  </div>
+  <div class="kpi-card muted">
+    <div class="kpi-label">Blocked IPs</div>
+    <div class="kpi-value" id="kpi-blocked-ips">0</div>
+    <div class="kpi-sub">Active response policies</div>
+  </div>
+  <div class="kpi-card danger">
+    <div class="kpi-label">Critical Alerts</div>
+    <div class="kpi-value" id="kpi-critical-alerts">0</div>
+    <div class="kpi-sub" id="kpi-open-alerts-sub">0 open alerts awaiting triage</div>
+  </div>
+</section>
+
+<section class="charts-grid">
+  <div class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Threats Over Time</h2>
+      <span class="status-pill" id="chart-window-note">UTC Hourly Buckets</span>
+    </div>
+    <div class="panel-body">
+      <div class="chart-wrap">
+        <canvas id="chart-threats-time"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Attack Types Breakdown</h2>
+    </div>
+    <div class="panel-body">
+      <div class="chart-wrap">
+        <canvas id="chart-attack-types"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Top Attacker IPs</h2>
+      <a href="{{ url_for('views.blocked_ips_page') }}" class="btn btn-sm btn-ghost">Manage Policy</a>
+    </div>
+    <div class="panel-body">
+      <div class="chart-wrap compact">
+        <canvas id="chart-top-ips"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Live Alert Feed</h2>
+      <a href="{{ url_for('views.alerts_page') }}" class="btn btn-sm btn-ghost">View All</a>
+    </div>
+    <div id="live-alert-feed" class="alert-feed">
+      <div class="empty-state">Loading active alerts…</div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

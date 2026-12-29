@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Alerts &amp; Threats · {{ app_name }}{% endblock %}
+{% block page_title %}Alerts &amp; Threat Triage{% endblock %}
+
+{% block topbar_actions %}
+<button type="button" class="btn btn-sm btn-primary" id="btn-alerts-analyze">Re-run Hybrid Engine</button>
+{% endblock %}
+
+{% block content %}
+<section class="panel" data-user-role="{{ current_user.role if current_user else 'analyst' }}" id="alerts-root">
+  <div class="panel-header">
+    <h2 class="panel-title">Detected Threats &amp; Alert Queue</h2>
+    <span class="status-pill" id="alerts-count-pill">0 alerts</span>
+  </div>
+  <form class="filter-bar" id="alerts-filter-form">
+    <div class="form-group grow">
+      <label class="form-label" for="alert-q">Search</label>
+      <input class="input" id="alert-q" type="text" placeholder="Threat title, IP, MITRE tag…" />
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="alert-status">Status</label>
+      <select class="select" id="alert-status">
+        <option value="">All</option>
+        <option value="open">Open</option>
+        <option value="acknowledged">Acknowledged</option>
+        <option value="resolved">Resolved</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="alert-severity">Severity</label>
+      <select class="select" id="alert-severity">
+        <option value="">All</option>
+        <option value="Critical">Critical</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="alert-ip">Source IP</label>
+      <input class="input mono" id="alert-ip" type="text" placeholder="198.51.100.77" />
+    </div>
+    <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+    <button type="button" class="btn btn-sm" id="btn-alerts-reset">Reset</button>
+  </form>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Severity</th>
+          <th>Source</th>
+          <th>Threat &amp; MITRE Tag</th>
+          <th>Source IP</th>
+          <th>Confidence</th>
+          <th>Status</th>
+          <th>Created (UTC)</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="alerts-tbody">
+        <tr><td colspan="8" class="empty-state">Loading alerts…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination">
+    <span id="alerts-page-info">Page 1</span>
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn btn-sm" id="btn-alerts-prev" disabled>Previous</button>
+      <button type="button" class="btn btn-sm" id="btn-alerts-next" disabled>Next</button>
+    </div>
+  </div>
+</section>
+
+<!-- Threat Explanation Modal -->
+<div class="modal-backdrop" id="threat-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="panel-title" id="threat-modal-title">Threat Details</h3>
+      <button type="button" class="btn btn-sm btn-ghost" data-close-modal="threat-modal">Close</button>
+    </div>
+    <div class="modal-body" id="threat-modal-body"></div>
+  </div>
+</div>
+
+<!-- Resolve Alert Modal -->
+<div class="modal-backdrop" id="resolve-modal">
+  <div class="modal" style="max-width:480px;">
+    <div class="modal-header">
+      <h3 class="panel-title">Resolve Alert</h3>
+      <button type="button" class="btn btn-sm btn-ghost" data-close-modal="resolve-modal">Close</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="resolve-alert-id" />
+      <div class="form-group">
+        <label class="form-label" for="resolve-note">Resolution Note</label>
+        <textarea class="textarea" id="resolve-note" style="font-family:var(--font-sans);" placeholder="Document containment or false-positive reasoning…"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-sm" data-close-modal="resolve-modal">Cancel</button>
+      <button type="button" class="btn btn-sm btn-success" id="btn-confirm-resolve">Mark Resolved</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>
+{% endblock %}
